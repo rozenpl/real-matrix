@@ -7,6 +7,35 @@ the whole screen.
 
 ![demo mode](docs/demo.png)
 
+## 3-D mode
+
+```bash
+python3 real_matrix.py --demo --3d
+```
+
+![3-D mode](docs/3d.gif)
+
+The same data, but with depth:
+
+* streams fall at different distances: dim characters far away, ordinary ones,
+  braille glyphs, and large solid glyphs with visible side faces up close;
+* the camera drifts slowly, near streams shift more than far ones;
+* 24-bit gradients with depth fog, and glowing stream heads;
+* hosts take turns to show their name as rotating solid text with CPU, traffic
+  and problem count, those with problems first;
+* a new problem sends a ring across the screen and brings up the host name in
+  large solid letters in the severity colour;
+* the line above the status line shows which host owns which part of the
+  screen, with a small CPU bar.
+
+The data mapping, severity colours, keys and options below apply to both modes.
+The terminal needs UTF-8, block and braille characters and 24-bit colour; most
+current ones have all of it. If the colours look wrong, add `--colors 256`.
+
+At 150x44 it takes about 17% of one CPU core and sends about 0.5 MB/s, which
+matters over a slow SSH link. When the machine or the link cannot keep up, it
+thins the rain out by itself.
+
 ## What it is for
 
 Real Matrix turns the state of your infrastructure into a screensaver. Keep it on
@@ -99,7 +128,9 @@ on the Zabbix server is negligible.
 each band: how often and how fast streams fall (CPU), how long they are
 (traffic), what colour they take (problems). If Zabbix stops answering, the rain
 goes on with the last data and the status line shows `NO CARRIER` with the
-reason. The program itself uses about 3-4% of one CPU core.
+reason. The program itself uses about 3-4% of one CPU core. The
+[3-D mode](#3-d-mode) needs more and draws with plain escape sequences instead
+of `curses`.
 
 ## Requirements
 
@@ -207,6 +238,8 @@ whole show plays without any Zabbix server.
 | `--cpu-key`, `--net-key` | | item key regexes, if your templates differ |
 | `--stale S` | | values older than this count as missing (default 900) |
 | `--anonymize` | | show `host-01`, `host-02`... and hide problem texts: for screenshots and streams |
+| `--3d` | | the 3-D mode |
+| `--colors` | | colours of the 3-D mode: `truecolor` (default) or `256` |
 | `--charset` | | `katakana`, `ascii`, `binary`, `hex` |
 | `--spacing 2` | | use every second column: airier, closer to the film |
 | `--fps` | | frames per second (default 20) |
